@@ -1,0 +1,26 @@
+
+> task-api@1.0.0 coverage
+> jest --coverage
+
+PASS tests/tasks.assign.test.js
+PASS tests/tasks.routes.test.js
+PASS tests/taskService.test.js
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |   97.53 |    95.69 |   93.33 |   97.29 |                   
+ src             |   69.23 |       75 |       0 |   69.23 |                   
+  app.js         |   69.23 |       75 |       0 |   69.23 | 10-11,17-18       
+ src/routes      |     100 |    91.66 |     100 |     100 |                   
+  tasks.js       |     100 |    91.66 |     100 |     100 | 20-21             
+ src/services    |     100 |    95.65 |     100 |     100 |                   
+  taskService.js |     100 |    95.65 |     100 |     100 | 23                
+ src/utils       |     100 |      100 |     100 |     100 |                   
+  validators.js  |     100 |      100 |     100 |     100 |                   
+-----------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 3 passed, 3 total
+Tests:       61 passed, 61 total
+Snapshots:   0 total
+Time:        0.858 s, estimated 1 s
+Ran all test suites.

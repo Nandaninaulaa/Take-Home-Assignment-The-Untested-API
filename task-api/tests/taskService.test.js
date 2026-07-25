@@ -181,6 +181,25 @@ describe('completeTask', () => {
   });
 });
 
+describe('assignTask', () => {
+  test('sets the assignee on an existing task', () => {
+    const task = taskService.create({ title: 'X' });
+    const updated = taskService.assignTask(task.id, 'Priya');
+    expect(updated.assignee).toBe('Priya');
+  });
+
+  test('returns null for an unknown id', () => {
+    expect(taskService.assignTask('nope', 'Priya')).toBeNull();
+  });
+
+  test('overwrites an existing assignee', () => {
+    const task = taskService.create({ title: 'X' });
+    taskService.assignTask(task.id, 'Priya');
+    const updated = taskService.assignTask(task.id, 'Sam');
+    expect(updated.assignee).toBe('Sam');
+  });
+});
+
 describe('getStats', () => {
   test('counts tasks by status', () => {
     taskService.create({ title: 'A' }); // todo
