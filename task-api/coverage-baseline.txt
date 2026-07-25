@@ -1,0 +1,146 @@
+
+> task-api@1.0.0 coverage
+> jest --coverage
+
+FAIL tests/tasks.routes.test.js
+  ● GET /tasks › paginates results, with page 1 starting at the first task created
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 10
+    Received length: 5
+    Received array:  [{"completedAt": null, "createdAt": "2026-07-25T12:51:00.423Z", "description": "", "dueDate": null, "id": "cadcbd64-f75b-4c24-b72c-7f3d94bd7ac1", "priority": "medium", "status": "todo", "title": "Task 11"}, {"completedAt": null, "createdAt": "2026-07-25T12:51:00.424Z", "description": "", "dueDate": null, "id": "6f9bbfc6-d9d1-4efa-8481-4c07797b28c4", "priority": "medium", "status": "todo", "title": "Task 12"}, {"completedAt": null, "createdAt": "2026-07-25T12:51:00.426Z", "description": "", "dueDate": null, "id": "1c16020c-5309-461f-a17f-8d1dbac82641", "priority": "medium", "status": "todo", "title": "Task 13"}, {"completedAt": null, "createdAt": "2026-07-25T12:51:00.428Z", "description": "", "dueDate": null, "id": "21aa775a-515d-459d-8443-73ba121f8c93", "priority": "medium", "status": "todo", "title": "Task 14"}, {"completedAt": null, "createdAt": "2026-07-25T12:51:00.429Z", "description": "", "dueDate": null, "id": "b24f5207-6a78-4dec-b88b-386f23137cee", "priority": "medium", "status": "todo", "title": "Task 15"}]
+
+      90 |     const res = await request(app).get('/tasks?page=1&limit=10');
+      91 |     expect(res.status).toBe(200);
+    > 92 |     expect(res.body).toHaveLength(10);
+         |                      ^
+      93 |     expect(res.body[0].title).toBe('Task 1');
+      94 |   });
+      95 | });
+
+      at Object.toHaveLength (tests/tasks.routes.test.js:92:22)
+
+FAIL tests/taskService.test.js
+  ● getByStatus › does not substring-match an unrelated status query
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 2
+    Received array:  [{"completedAt": null, "createdAt": "2026-07-25T12:51:00.580Z", "description": "", "dueDate": null, "id": "ffccd2a2-75c2-41dc-8664-a4c91539cd45", "priority": "medium", "status": "todo", "title": "Todo one"}, {"completedAt": "2026-07-25T12:51:00.580Z", "createdAt": "2026-07-25T12:51:00.580Z", "description": "", "dueDate": null, "id": "3bd89ee0-8f27-4b19-9f29-8e0cf2d74194", "priority": "medium", "status": "done", "title": "Done one"}]
+
+      84 |
+      85 |     const result = taskService.getByStatus('do'); // not a real status value
+    > 86 |     expect(result).toHaveLength(0);
+         |                    ^
+      87 |   });
+      88 | });
+      89 |
+
+      at Object.toHaveLength (tests/taskService.test.js:86:20)
+
+  ● getPaginated › page 1 returns the first `limit` tasks, starting from the first one created
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 10
+    Received length: 5
+    Received array:  [{"completedAt": null, "createdAt": "2026-07-25T12:51:00.591Z", "description": "", "dueDate": null, "id": "acc70b31-ef20-4f61-bef1-a8a689751b3c", "priority": "medium", "status": "todo", "title": "Task 11"}, {"completedAt": null, "createdAt": "2026-07-25T12:51:00.591Z", "description": "", "dueDate": null, "id": "f628a696-0b78-491c-9f93-f5928de0bb84", "priority": "medium", "status": "todo", "title": "Task 12"}, {"completedAt": null, "createdAt": "2026-07-25T12:51:00.591Z", "description": "", "dueDate": null, "id": "7f75b0a9-718a-413d-8d03-9d2ce6058e46", "priority": "medium", "status": "todo", "title": "Task 13"}, {"completedAt": null, "createdAt": "2026-07-25T12:51:00.591Z", "description": "", "dueDate": null, "id": "e57d31b0-1385-4d95-8579-f6a4d1b7b901", "priority": "medium", "status": "todo", "title": "Task 14"}, {"completedAt": null, "createdAt": "2026-07-25T12:51:00.591Z", "description": "", "dueDate": null, "id": "6dac7b2a-e2ba-4962-b3cf-9e6e2e85f904", "priority": "medium", "status": "todo", "title": "Task 15"}]
+
+       97 |   test('page 1 returns the first `limit` tasks, starting from the first one created', () => {
+       98 |     const result = taskService.getPaginated(1, 10);
+    >  99 |     expect(result).toHaveLength(10);
+          |                    ^
+      100 |     expect(result[0].title).toBe('Task 1');
+      101 |   });
+      102 |
+
+      at Object.toHaveLength (tests/taskService.test.js:99:20)
+
+  ● getPaginated › page 2 returns the next slice
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 0
+    Received array:  []
+
+      103 |   test('page 2 returns the next slice', () => {
+      104 |     const result = taskService.getPaginated(2, 10);
+    > 105 |     expect(result).toHaveLength(5);
+          |                    ^
+      106 |     expect(result[0].title).toBe('Task 11');
+      107 |   });
+      108 |
+
+      at Object.toHaveLength (tests/taskService.test.js:105:20)
+
+  ● update › does not allow overwriting id or createdAt
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "a4246a27-280f-40f7-9003-ad73f59f61cf"
+    Received: "hacked-id"
+
+      131 |       createdAt: '2000-01-01T00:00:00.000Z',
+      132 |     });
+    > 133 |     expect(updated.id).toBe(task.id);
+          |                        ^
+      134 |     expect(updated.createdAt).toBe(task.createdAt);
+      135 |   });
+      136 |
+
+      at Object.toBe (tests/taskService.test.js:133:24)
+
+  ● update › clears completedAt when status moves away from done
+
+    expect(received).toBeNull()
+
+    Received: "2026-07-25T12:51:00.600Z"
+
+      145 |     const reopened = taskService.update(task.id, { status: 'todo' });
+      146 |     expect(reopened.status).toBe('todo');
+    > 147 |     expect(reopened.completedAt).toBeNull();
+          |                                  ^
+      148 |   });
+      149 | });
+      150 |
+
+      at Object.toBeNull (tests/taskService.test.js:147:34)
+
+  ● completeTask › preserves the task priority
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "high"
+    Received: "medium"
+
+      174 |     const task = taskService.create({ title: 'Urgent', priority: 'high' });
+      175 |     const completed = taskService.completeTask(task.id);
+    > 176 |     expect(completed.priority).toBe('high');
+          |                                ^
+      177 |   });
+      178 |
+      179 |   test('returns null for an unknown id', () => {
+
+      at Object.toBe (tests/taskService.test.js:176:32)
+
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |   97.01 |    94.66 |    92.3 |   96.72 |                   
+ src             |   69.23 |       75 |       0 |   69.23 |                   
+  app.js         |   69.23 |       75 |       0 |   69.23 | 10-11,17-18       
+ src/routes      |     100 |       90 |     100 |     100 |                   
+  tasks.js       |     100 |       90 |     100 |     100 | 20-21             
+ src/services    |     100 |    94.11 |     100 |     100 |                   
+  taskService.js |     100 |    94.11 |     100 |     100 | 22                
+ src/utils       |     100 |      100 |     100 |     100 |                   
+  validators.js  |     100 |      100 |     100 |     100 |                   
+-----------------|---------|----------|---------|---------|-------------------
+Test Suites: 2 failed, 2 total
+Tests:       7 failed, 41 passed, 48 total
+Snapshots:   0 total
+Time:        0.816 s, estimated 1 s
+Ran all test suites.
