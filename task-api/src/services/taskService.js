@@ -6,10 +6,11 @@ const getAll = () => [...tasks];
 
 const findById = (id) => tasks.find((t) => t.id === id);
 
-const getByStatus = (status) => tasks.filter((t) => t.status.includes(status));
+const getByStatus = (status) => tasks.filter((t) => t.status === status);
 
 const getPaginated = (page, limit) => {
-  const offset = page * limit;
+  const safePage = Math.max(1, page);
+  const offset = (safePage - 1) * limit;
   return tasks.slice(offset, offset + limit);
 };
 
@@ -47,7 +48,18 @@ const update = (id, fields) => {
   const index = tasks.findIndex((t) => t.id === id);
   if (index === -1) return null;
 
-  const updated = { ...tasks[index], ...fields };
+  // id and createdAt are server-assigned and immutable after creation —
+  // strip them out even if a caller tries to set them (Bug 4).
+  const { id: _ignoredId, createdAt: _ignoredCreatedAt, ...safeFields } = fields;
+
+  const updated = { ...tasks[index], ...safeFields };
+
+  // If the status is moving away from 'done', the task is no longer
+  // complete, so it shouldn't still carry a completion timestamp (Bug 5).
+  if (safeFields.status && safeFields.status !== 'done') {
+    updated.completedAt = null;
+  }
+
   tasks[index] = updated;
   return updated;
 };
@@ -66,7 +78,6 @@ const completeTask = (id) => {
 
   const updated = {
     ...task,
-    priority: 'medium',
     status: 'done',
     completedAt: new Date().toISOString(),
   };
